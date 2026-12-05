@@ -15,20 +15,22 @@ This changelog tracks meaningful site changes by pull request so future debuggin
 
 ## Unreleased
 
-- Date: 2026-11-30
+- Date: 2026-12-05
 - PR: [#206 Refresh safe dependencies](https://github.com/emremutlu08/hydrogenexpert/pull/206)
 - Branch: `codex/dependency-safe-refresh-20261130`
-- Deployment: Not deployed. The PR remains open because the full moderate-or-higher audit has known dev-toolchain findings that require a separate compatibility review.
+- Deployment: Not deployed. Vercel remains failed for the PR, so merge and production deployment are blocked.
 - Summary:
   - Updated Next.js, `@next/third-parties`, and `eslint-config-next` from `16.4.3` to `16.4.6`.
   - Updated `@supabase/supabase-js` from `2.118.0` to `2.120.0`, `sanitize-html` from `2.18.1` to `2.18.2`, `@vercel/speed-insights` from `2.0.0` to `2.1.1`, Tailwind and `@tailwindcss/postcss` from `4.3.3` to `4.3.5`, `@types/node` from `24.19.2` to `24.19.4`, `@types/react` from `19.3.0` to `19.3.3`, and Playwright plus `playwright-core` from `1.64.1` to `1.65.1`.
+  - Updated Next.js, `@next/third-parties`, and `eslint-config-next` from `16.4.6` to stable `16.5.0`; the release is compatible with React `19.3.1` and the existing Node range.
   - Kept React `19.3.1`, the Node `>=22.12 <25` range, Node 24 types, ESLint 9, Vite `8.1.0`, and Rolldown `1.1.3` unchanged.
 - Files changed: `package.json`, `package-lock.json`, `agent-docs/HYDROGEN.md`, and `CHANGELOG.md`.
 - Verification:
-  - `git diff --check`, clean `npm ci`, `npm audit signatures`, and `npm ls --depth=0`: passed.
-  - `npm run lint`, `npm run typecheck`, `npm run test`, `npm run validate:content`, `npm run audit:shopify-claims`, and `NEXT_PUBLIC_SITE_URL=https://hydrogenexpert.co npm run build`: passed. Tests: 45 files and 204 tests. Build: 74 static pages generated.
-  - `npm audit --audit-level=moderate`: blocked by 10 dev-toolchain findings in Vitest, Vite, and the Next ESLint chain. The suggested `npm audit fix` moves the established Vite/Rolldown resolver boundary, so it is not applied in this safe refresh.
-- Manual follow-up: Review the Vitest/Vite and Next ESLint transitive upgrade together before merging; do not deploy or merge this PR until the moderate audit passes.
+  - Node `24.21.0`, npm `11.19.0`, `git diff --check`, clean `npm ci --ignore-scripts`, `npm ls --all --omit=optional`, and the four existing install-script records: passed.
+  - `npm run lint`, `npm run typecheck`, Labirent `auto-test`, `npm run validate:content`, `npm run audit:shopify-claims`, and `npm run build`: passed. Tests: 204. Build: 74 pages generated.
+  - `npm audit --omit=dev`: passed with 0 runtime vulnerabilities. Full audit remains at 9 moderate, 1 high, and 1 critical dev/transitive findings, unchanged from the PR baseline; no forced audit fix was applied because it widens the established Vite/Rolldown resolver boundary.
+  - Vercel deployment check: failed. Vercel Preview Comments: passed.
+- Manual follow-up: Review the Vitest/Vite, Next ESLint, and newer Anthropic SDK major upgrades separately; do not merge or deploy while the required Vercel deployment gate is failed.
 
 - Date: 2026-11-11
 - PR: [#199 Add Hydrogen 2026-10 migration guide article](https://github.com/emremutlu08/hydrogenexpert/pull/199)
