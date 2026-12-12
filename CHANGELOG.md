@@ -23,10 +23,12 @@ This changelog tracks meaningful site changes by pull request so future debuggin
   - Updated Next.js, `@next/third-parties`, and `eslint-config-next` from `16.4.3` to `16.4.6`.
   - Updated `@supabase/supabase-js` from `2.118.0` to `2.120.0`, `sanitize-html` from `2.18.1` to `2.18.2`, `@vercel/speed-insights` from `2.0.0` to `2.1.1`, Tailwind and `@tailwindcss/postcss` from `4.3.3` to `4.3.5`, `@types/node` from `24.19.2` to `24.19.4`, `@types/react` from `19.3.0` to `19.3.3`, and Playwright plus `playwright-core` from `1.64.1` to `1.65.1`.
   - Updated Next.js, `@next/third-parties`, and `eslint-config-next` from `16.4.6` to stable `16.5.0`; the release is compatible with React `19.3.1` and the existing Node range.
+  - Follow-up on 2026-12-12: updated Playwright and `playwright-core` from `1.65.1` to stable `1.66.0`; no application code or unrelated dependency group changed.
   - Kept React `19.3.1`, the Node `>=22.12 <25` range, Node 24 types, ESLint 9, Vite `8.1.0`, and Rolldown `1.1.3` unchanged.
 - Files changed: `package.json`, `package-lock.json`, `agent-docs/HYDROGEN.md`, and `CHANGELOG.md`.
 - Verification:
   - Node `24.21.0`, npm `11.19.0`, `git diff --check`, clean `npm ci --ignore-scripts`, `npm ls --all --omit=optional`, and the four existing install-script records: passed.
+  - Follow-up validation on Node `24.22.2` and npm `11.19.1`: clean `npm ci --ignore-scripts`, peer tree, four install-script records, lint, typecheck, direct Vitest 45 files and 204 tests, content validation, Shopify claim audit, runtime audit with 0 vulnerabilities, and a 74-page production build: passed.
   - `npm run lint`, `npm run typecheck`, Labirent `auto-test`, `npm run validate:content`, `npm run audit:shopify-claims`, and `npm run build`: passed. Tests: 204. Build: 74 pages generated.
   - `npm audit --omit=dev`: passed with 0 runtime vulnerabilities. Full audit remains at 9 moderate, 1 high, and 1 critical dev/transitive findings, unchanged from the PR baseline; no forced audit fix was applied because it widens the established Vite/Rolldown resolver boundary.
   - Vercel deployment check: failed. Vercel Preview Comments: passed.
