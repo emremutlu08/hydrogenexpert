@@ -21,11 +21,5 @@ jobs:
           rm -rf /opt/apps/hydrogenexpert/src
           mkdir -p /opt/apps/hydrogenexpert/src
           git archive HEAD | tar -x -C /opt/apps/hydrogenexpert/src
-      - name: Build and restart
-        run: /opt/apps/deploy.sh hydrogenexpert
-      - name: Check the live site
-        run: |
-          for p in / /hire-me /sitemap.xml; do
-            code=$(curl -s -o /dev/null -m 20 -w '%{http_code}' "https://hydrogenexpert.co$p")
-            echo "$code $p"; [ "$code" = 200 ] || exit 1
-          done
+      - name: Deploy and verify the release
+        run: bash scripts/verify-coolify-release.sh
