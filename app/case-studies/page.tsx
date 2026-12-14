@@ -1,3 +1,4 @@
+import { DiscoveryCTA } from "@/components/DiscoveryCTA";
 import Link from "next/link";
 
 import { CTASection } from "@/components/CTASection";
@@ -67,6 +68,7 @@ export default function CaseStudiesPage() {
       <div className="page-shell">
         <Breadcrumbs items={breadcrumbs} />
         <PageIntroSection
+          action={<DiscoveryCTA placement="hero" />}
           eyebrow="Proof"
           title="Real stores, real constraints, real storefront decisions"
           description="One proof page, five different storefront pressures: large-scale beauty retail, luxury jewelry, social-first DTC, home goods Liquid, and international apparel Liquid."
@@ -162,6 +164,7 @@ export default function CaseStudiesPage() {
         </section>
 
         <CTASection
+          discovery
           headline="Use the closest proof to scope the next move"
           subtext="If your store has similar constraints, I can help you decide whether the next step is Hydrogen, Liquid cleanup, support, or no rebuild."
           sourceKind="case_studies_cta"

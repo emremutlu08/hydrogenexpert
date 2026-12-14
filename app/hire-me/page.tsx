@@ -1,3 +1,4 @@
+import { DiscoveryCTA } from "@/components/DiscoveryCTA";
 import Link from "next/link";
 
 import { Breadcrumbs } from "@/components/Breadcrumbs";
@@ -179,6 +180,7 @@ export default function HireMePage() {
       <div className="page-shell">
         <Breadcrumbs items={breadcrumbs} />
         <PageIntroSection
+          action={<DiscoveryCTA placement="hero" />}
           eyebrow="Why Emre"
           title="Hire a Shopify Hydrogen developer with real delivery history"
           description="Direct senior delivery for growth-stage Shopify brands that need fixed-scope Hydrogen packages, cleanup, or custom scope without agency overhead."
@@ -294,6 +296,7 @@ export default function HireMePage() {
         />
 
         <CTASection
+          discovery
           subtext="Send the store URL, design status, product count, and must-have features. I will tell you whether the next move fits Starter, Standard, Growth, Custom, Liquid cleanup, support, or no rebuild."
           sourceKind="hire_me_cta"
         />

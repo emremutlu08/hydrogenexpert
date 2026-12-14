@@ -184,7 +184,7 @@ export const LLMS_CORE_PAGE_ENTRIES: readonly LlmsPageEntry[] = [
     title: "Contact",
     path: "/contact",
     description:
-      "Scope review entry point with the project brief form, LinkedIn, Upwork, and case-study paths.",
+      "15-minute call and scope review entry point with the project brief form, LinkedIn, Upwork, and case studies.",
   },
   {
     title: "Articles",

@@ -1,3 +1,5 @@
+import type { DiscoveryPlacement } from "./discovery";
+
 import {
   ANALYTICS_CONSENT_CHANGE_EVENT,
   ANALYTICS_READY_EVENT,
@@ -182,6 +184,19 @@ export function trackCTA(
   };
 
   sendOrQueueConsentedEvent("external_contact_click", params);
+}
+
+export function trackDiscoveryClick(
+  pathname: string,
+  placement: DiscoveryPlacement,
+  method: "booking" | "request",
+) {
+  sendOrQueueConsentedEvent("discovery_click", {
+    source_site: "hydrogenexpert",
+    page_path: pathname,
+    placement,
+    method,
+  });
 }
 
 export function trackAnchorCTA(

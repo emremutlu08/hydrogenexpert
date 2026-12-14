@@ -1,3 +1,4 @@
+import { DiscoveryCTA } from "@/components/DiscoveryCTA";
 import Link from "next/link";
 
 import { Breadcrumbs } from "@/components/Breadcrumbs";
@@ -90,6 +91,7 @@ export default function ShouldIUseItPage() {
       <div className="page-shell">
         <Breadcrumbs items={breadcrumbs} />
         <PageIntroSection
+          action={<DiscoveryCTA placement="hero" />}
           eyebrow="Decision Guide"
           title="Should you use Shopify Hydrogen?"
           description="A short decision framework for brands trying to separate real storefront pressure from headless hype."

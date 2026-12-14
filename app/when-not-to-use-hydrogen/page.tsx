@@ -1,3 +1,4 @@
+import { DiscoveryCTA } from "@/components/DiscoveryCTA";
 import Link from "next/link";
 
 import { Breadcrumbs } from "@/components/Breadcrumbs";
@@ -141,10 +142,11 @@ export default function WhenNotToUseHydrogenPage() {
       <div className="page-shell">
         <Breadcrumbs items={breadcrumbs} />
         <PageIntroSection
+          action={<DiscoveryCTA placement="hero" />}
           eyebrow="Honest framework"
           title="When Hydrogen is the wrong move"
           description="Six scenarios where a stronger theme, a cleaner app stack, or a narrower UX intervention is the smarter commercial choice."
-          body="Most Hydrogen advice is sales material dressed up as education. The framework on this page is the opposite. These are the six situations where I would tell a store owner to walk away from a Hydrogen rebuild, even when they are asking for one. The reasoning is commercial, not ideological. Hydrogen is a powerful framework, but power has cost, and the cost does not always earn its place. If you see your own store in two or more of these scenarios, the honest next step is not a rebuild. It is a stronger theme, a cleaner app stack, or a narrow UX intervention. Save the rebuild budget for a stage where it actually moves revenue."
+          body="If the trouble is a slow theme, a crowded app stack, or a single awkward buying flow, start with that problem in Liquid. I consider Hydrogen when the current theme repeatedly limits the shopping experience and there is a clear plan for maintaining the new storefront."
           reviewedAt="2026-05-25"
         />
 

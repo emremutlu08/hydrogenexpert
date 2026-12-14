@@ -1,3 +1,4 @@
+import { DiscoveryCTA } from "@/components/DiscoveryCTA";
 import { HIRING_INTENT_OWNER_PATH } from "@/features/search-intent";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { CTASection } from "@/components/CTASection";
@@ -102,6 +103,7 @@ export function ServiceLandingPage({ service }: ServiceLandingPageProps) {
         <Breadcrumbs items={breadcrumbs} />
 
         <PageIntroSection
+          action={<DiscoveryCTA placement="hero" />}
           eyebrow="Shopify Hydrogen service"
           title={service.heroTitle}
           description={service.summary}
@@ -152,6 +154,7 @@ export function ServiceLandingPage({ service }: ServiceLandingPageProps) {
         <FaqSection title="Common buyer questions." faqs={service.faq} />
 
         <CTASection
+          discovery
           headline={serviceCta.headline}
           subtext={serviceCta.subtext}
           sourceKind={`service:${service.slug}`}

@@ -1,3 +1,4 @@
+import { DiscoveryCTA } from "@/components/DiscoveryCTA";
 import Link from "next/link";
 
 import { Breadcrumbs } from "@/components/Breadcrumbs";
@@ -57,6 +58,7 @@ export default function ShopifyHydrogenTemplatesPage() {
       <div className="page-shell">
         <Breadcrumbs items={breadcrumbs} />
         <PageIntroSection
+          action={<DiscoveryCTA placement="hero" />}
           eyebrow="Free templates"
           title="Copyable Shopify Hydrogen checklists for real production work."
           description="Scope, route mapping, SEO migration, launch QA, PDP requirements, analytics events, content models, and post-launch support."

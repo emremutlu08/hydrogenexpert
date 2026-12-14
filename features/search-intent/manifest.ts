@@ -97,14 +97,14 @@ const COMMERCIAL_INTENT_DEFINITIONS = {
     intent:
       "Compare or hire senior Hydrogen expertise for implementation, technical ownership, and agency-alternative delivery.",
     offerTitle: "One proof-led path for hiring senior Hydrogen expertise",
-    metaTitle: "Shopify Hydrogen Experts | Senior-Led Hiring Guide",
+    metaTitle: "Shopify Hydrogen Experts | Work Directly with Emre Mutlu",
     metaDescription:
       "Compare Shopify Hydrogen experts, direct developer support, and agency delivery by production proof, technical ownership, SEO risk, and scope fit.",
-    heroTitle: "Shopify Hydrogen experts for direct senior ownership",
+    heroTitle: "Shopify Hydrogen experts for hands-on storefront work",
     heroDescription:
-      "Get direct implementation support from Emre on a custom Hydrogen build, an existing storefront, or a migration that needs careful technical ownership.",
+      "Get direct implementation from Emre Mutlu, a senior developer who builds custom Shopify storefronts, fixes live Hydrogen stores, and delivers migrations.",
     heroBody:
-      "Start with your store and the problem you need to solve. I will recommend a focused implementation scope, a deeper review, or a Liquid improvement when a rebuild is unnecessary.",
+      "Show me the route, product flow, or release that needs an owner. I can help you decide what to fix now, what needs an audit, and when keeping Liquid makes sense.",
     linkLabel: "Hire or compare Shopify Hydrogen experts",
     decisionFocus:
       "Expert proof, direct implementation ownership, and senior-led delivery versus a larger agency.",
@@ -112,9 +112,9 @@ const COMMERCIAL_INTENT_DEFINITIONS = {
       "A proof review, implementation and risk scope, delivery-model recommendation, and next safe buying step.",
     proofFocus: "Verifiable public evidence and approved case-study context, never directory-style claims.",
     cta: {
-      headline: "Need to hire or compare Shopify Hydrogen experts?",
+      headline: "What does your storefront need someone to own?",
       subtext:
-        "Send your current store URL, the work that needs ownership, the options you are comparing, and the rebuild risk. I will help separate direct implementation, senior expert support, broader agency scope, audit, Liquid cleanup, and no rebuild.",
+        "Bring your store URL, the work that needs an owner, and your next deadline. I will help you judge whether one developer can own the work, you need a broader team, or a smaller change will do.",
       primaryLabel: "Request Hiring Review",
     },
   },
@@ -154,7 +154,7 @@ const COMMERCIAL_INTENT_DEFINITIONS = {
     heroDescription:
       "Use this path when the search is broader than Hydrogen and the first decision is whether headless architecture is justified at all.",
     heroBody:
-      "The decision here is architecture fit: which buyer or operating constraint requires headless, what the maintenance model looks like, and whether Hydrogen or Liquid is safer.",
+      "Bring the shopping flow you cannot deliver comfortably in your theme. I will help you weigh the integrations, maintenance, and migration work against what a Liquid improvement could achieve.",
     linkLabel: "Evaluate a headless Shopify agency path",
     decisionFocus: "Headless architecture and agency evaluation before framework selection.",
     deliverableFocus: "Architecture recommendation, integration and SEO risks, migration path, and budget-aware next step.",
@@ -178,7 +178,7 @@ const COMMERCIAL_INTENT_DEFINITIONS = {
     heroDescription:
       "Use this page to qualify HydrogenExpert's own first-build service range, based on project requirements, and understand what moves a project toward custom scope.",
     heroBody:
-      "The decision here is budget fit: routes, templates, features, integrations, migration risk, analytics, SEO, and launch QA—not traffic or pageviews.",
+      "Bring the pages, features, and integrations that need to ship first. I use those details, along with migration and launch requirements, to identify what fits fixed scope or needs a custom estimate.",
     linkLabel: "Review Shopify Hydrogen cost",
     decisionFocus: "First-build budget qualification and cost drivers.",
     deliverableFocus: "Budget range, scope drivers, exclusions, risk notes, and recommended package path.",

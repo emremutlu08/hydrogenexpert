@@ -1,3 +1,4 @@
+import { DiscoveryCTA } from "@/components/DiscoveryCTA";
 import Link from "next/link";
 
 import { Breadcrumbs } from "@/components/Breadcrumbs";
@@ -77,6 +78,7 @@ export function DecisionLandingPage({
       <div className="page-shell">
         <Breadcrumbs items={breadcrumbs} />
         <PageIntroSection
+          action={<DiscoveryCTA placement="hero" />}
           eyebrow={page.eyebrow}
           title={page.title}
           description={page.description}
@@ -89,7 +91,7 @@ export function DecisionLandingPage({
             Short answer
           </p>
           <p className="max-w-4xl text-lg leading-8 text-neutral-700">
-            {page.description} Compare the commercial signal, next move, and caution together before treating Hydrogen as the default upgrade.
+            {page.decisionRows[0].signal} {page.decisionRows[0].move}
           </p>
         </section>
 
@@ -219,13 +221,12 @@ export function DecisionLandingPage({
 
         <section className="grid gap-6 lg:grid-cols-[0.9fr_1.1fr]">
           <div className="hero-card space-y-5">
-            <p className="dna-kicker text-[#8df1cb]">Positioning</p>
+            <p className="dna-kicker text-[#8df1cb]">First steps</p>
             <h2 className="font-display text-[2.25rem] leading-[1] text-white md:text-[3rem]">
-              Source-grounded, proof-led, and not sold as a default upgrade.
+              Start with the decision facing your store.
             </h2>
             <p className="text-base leading-8 text-neutral-300">
-              Platform claims are grounded in Shopify developer documentation. Commercial judgment is
-              Emre&apos;s operator interpretation, and proof claims stay tied to approved case context.
+              Bring a page, integration, or change that is difficult to deliver today. I can help you work out what to review first.
             </p>
           </div>
           <div className="card-soft space-y-5">
@@ -328,6 +329,7 @@ export function DecisionLandingPage({
         ) : null}
 
         <CTASection
+          discovery
           headline={page.cta.headline}
           subtext={page.cta.subtext}
           sourceKind={page.cta.sourceKind}

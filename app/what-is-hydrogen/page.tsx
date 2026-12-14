@@ -1,3 +1,4 @@
+import { DiscoveryCTA } from "@/components/DiscoveryCTA";
 import Link from "next/link";
 
 import { Breadcrumbs } from "@/components/Breadcrumbs";
@@ -117,6 +118,7 @@ export default function WhatIsHydrogenPage() {
       <div className="page-shell">
         <Breadcrumbs items={breadcrumbs} />
         <PageIntroSection
+          action={<DiscoveryCTA placement="hero" />}
           eyebrow="Definition and architecture"
           title="What Is Shopify Hydrogen?"
           description="Shopify Hydrogen is Shopify’s toolkit for building a custom, customer-facing storefront with React Router while Shopify continues to power commerce operations and checkout."
