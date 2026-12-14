@@ -1,3 +1,4 @@
+import { DiscoveryCTA } from "@/components/DiscoveryCTA";
 import Link from "next/link";
 
 import { Breadcrumbs } from "@/components/Breadcrumbs";
@@ -62,6 +63,7 @@ export default function ShopifyHydrogenExamplesPage() {
       <div className="page-shell">
         <Breadcrumbs items={breadcrumbs} />
         <PageIntroSection
+          action={<DiscoveryCTA placement="hero" />}
           eyebrow="Example directory"
           title={examplesIntent.heroTitle}
           description={examplesIntent.heroDescription}
@@ -128,6 +130,7 @@ export default function ShopifyHydrogenExamplesPage() {
         <RelatedLinks links={getRelatedLinksForPath("/shopify-hydrogen-examples")} />
 
         <CTASection
+          discovery
           headline={examplesIntent.cta.headline}
           subtext={examplesIntent.cta.subtext}
           sourceKind="intent:shopify-hydrogen-examples"

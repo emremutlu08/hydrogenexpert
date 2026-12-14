@@ -1,4 +1,7 @@
+import { DiscoveryCTA } from "@/components/DiscoveryCTA";
 import Link from "next/link";
+
+import { APP_CLEANUP_ROUTE } from "@/lib/app-cleanup-package";
 
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { CTASection } from "@/components/CTASection";
@@ -56,35 +59,33 @@ export default function ServicesPage() {
       <div className="page-shell">
         <Breadcrumbs items={breadcrumbs} />
         <PageIntroSection
+          action={<DiscoveryCTA placement="hero" />}
           eyebrow="Hydrogen-first services"
-          title="Shopify Hydrogen services for serious storefront decisions"
-          description="Choose the commercial path that matches the buyer intent: agency alternative, development, audit, migration, SEO, cost, custom build, optimization, or support."
-          body="This is not a broad Shopify agency service list. The work is centered on Shopify Hydrogen, custom storefront decisions, and the honest question behind every serious rebuild: should this be Hydrogen, Liquid, or no rebuild at all?"
+          title="Shopify Hydrogen builds, migrations, and storefront fixes"
+          description="Work with me to plan a migration, build a custom shopping experience, fix an existing Hydrogen store, or keep it running after launch."
+          body="Bring the customer journey or technical constraint you need to solve. I can help you decide whether it calls for Hydrogen, a focused Liquid fix, or a review before you commit."
         />
 
       <section className="grid gap-6 lg:grid-cols-[0.95fr_1.05fr]">
         <div className="hero-card space-y-5">
-          <p className="dna-kicker text-[#8df1cb]">Positioning</p>
           <h2 className="font-display text-[2.4rem] leading-[0.95] tracking-[-0.055em] text-white md:text-[3.4rem]">
-            Hydrogen is powerful. That does not mean every store should use it.
+            Keep Liquid when a focused fix solves the problem.
           </h2>
           <p className="text-base leading-8 text-neutral-300">
-            I help Shopify teams decide when Hydrogen is worth the operational cost, then package
-            the next move into a clear audit, migration, build, optimization, or support path. If
-            Liquid is faster, safer, and better for the business, I will say that before you spend
-            rebuild money.
+            If one product template, app, or script is getting in the way, I start there.
+            If custom buying flows keep stretching the theme, I map the scope and what your
+            team would need to maintain before recommending a custom storefront.
           </p>
         </div>
 
         <div className="card-soft space-y-5">
           <p className="text-sm font-semibold uppercase tracking-[0.18em] text-[#10b981]">
-            How this differs from a generic agency page
+            What to bring to the first conversation
           </p>
           <ul className="editorial-list">
-            <li><span>No generic “full-service ecommerce” positioning.</span></li>
-            <li><span>No automatic push toward headless if Liquid can solve the problem.</span></li>
-            <li><span>Senior-led scope instead of a vague vendor menu.</span></li>
-            <li><span>Every service is tied to a storefront decision, migration, build, optimization, or support need.</span></li>
+            <li><span>Your store URL and the page or flow under pressure.</span></li>
+            <li><span>What customers or your team need to be able to do.</span></li>
+            <li><span>The integrations, URLs, or workflows you need to keep.</span></li>
           </ul>
         </div>
       </section>
@@ -92,8 +93,8 @@ export default function ServicesPage() {
       <section className="surface-card space-y-7">
         <SectionHeader
           eyebrow="Core services"
-          title="Commercial paths for serious Hydrogen decisions"
-          description="Start with the buyer intent: agency comparison, developer help, audit, migration, SEO, cost, custom build, optimization, or ongoing support."
+          title="Find the right service for your storefront"
+          description="Compare what each service covers and where it fits before choosing a scope."
           className="max-w-4xl"
         />
 
@@ -179,10 +180,15 @@ export default function ServicesPage() {
               </li>
             ))}
           </ul>
+          <Link href={APP_CLEANUP_ROUTE} className="mt-5 inline-block font-semibold underline underline-offset-4 hover:text-[#065f46]">
+            See the Shopify app stack audit
+          </Link>
         </div>
       </section>
 
       <CTASection
+        discovery
+        headline="Where is your store getting stuck?"
         subtext="Send the current store URL and what feels slow, limiting, or expensive to change. I will tell you whether the next move is an audit, a Liquid refactor, Hydrogen migration, custom build, optimization pass, or no rebuild."
         sourceKind="services_cta"
       />

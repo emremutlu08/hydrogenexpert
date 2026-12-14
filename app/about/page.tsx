@@ -1,3 +1,4 @@
+import { DiscoveryCTA } from "@/components/DiscoveryCTA";
 import Link from "next/link";
 
 import { Breadcrumbs } from "@/components/Breadcrumbs";
@@ -161,6 +162,7 @@ export default function AboutPage() {
       <div className="page-shell">
         <Breadcrumbs items={breadcrumbs} />
         <PageIntroSection
+          action={<DiscoveryCTA placement="hero" />}
           eyebrow={SITE_NAME}
           title="About Emre Mutlu"
           description="Independent Shopify Hydrogen developer with public delivery, teaching, and case-study proof."
@@ -319,6 +321,7 @@ export default function AboutPage() {
         </section>
 
         <CTASection
+          discovery
           headline="Want the direct version for your storefront?"
           subtext="Send the current store URL and what feels slow, limiting, or expensive to change. I will tell you whether the next move is Liquid, Hydrogen, or no rebuild."
           sourceKind="about_page"

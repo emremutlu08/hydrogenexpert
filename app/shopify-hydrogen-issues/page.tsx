@@ -1,3 +1,4 @@
+import { DiscoveryCTA } from "@/components/DiscoveryCTA";
 import Link from "next/link";
 
 import { Breadcrumbs } from "@/components/Breadcrumbs";
@@ -58,6 +59,7 @@ export default function ShopifyHydrogenIssuesPage() {
       <div className="page-shell">
         <Breadcrumbs items={breadcrumbs} />
         <PageIntroSection
+          action={<DiscoveryCTA placement="hero" />}
           eyebrow="Issue library"
           title="Shopify Hydrogen symptoms mapped to production fixes."
           description="A practical index for SEO, performance, cart, PDP, collection, and metaobject issues that show up after a custom storefront gets real traffic."

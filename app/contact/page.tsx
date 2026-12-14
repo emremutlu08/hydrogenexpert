@@ -1,3 +1,4 @@
+import { DiscoveryCTA } from "@/components/DiscoveryCTA";
 import Link from "next/link";
 
 import { Breadcrumbs } from "@/components/Breadcrumbs";
@@ -14,9 +15,9 @@ import { OWNER, absoluteUrl } from "@/lib/site";
 import { buildBreadcrumbListSchema } from "@/lib/structured-data";
 
 export const metadata = buildMetadata({
-  title: "Request a Shopify Hydrogen Scope Review | HydrogenExpert",
+  title: "Contact Emre Mutlu | Shopify Hydrogen Scope Review",
   description:
-    "Send your Shopify store URL and main storefront problem for a direct Hydrogen, Liquid cleanup, support, or no-rebuild recommendation.",
+    "Request a 15-minute call or send a project brief to Emre Mutlu for Shopify Hydrogen development, migration, support, or Liquid cleanup.",
   path: "/contact",
 });
 
@@ -28,7 +29,7 @@ const contactOptions = [
   },
   {
     title: "LinkedIn",
-    body: "Fastest path for a direct scoping call after the storefront context is clear.",
+    body: "Message me directly with your storefront and the question you are working through.",
     href: OWNER.linkedIn,
   },
   {
@@ -60,10 +61,11 @@ export default function ContactPage() {
       <div className="page-shell">
         <Breadcrumbs items={breadcrumbs} />
         <PageIntroSection
+          action={<DiscoveryCTA placement="contact" />}
           eyebrow="Contact"
-          title="Request a Hydrogen scope review."
-          description="A useful first message is short: current store URL or brand, the main storefront problem, and what needs to ship first."
-          body="I will tell you whether the next move looks like Starter, Standard, Growth, Custom, Liquid cleanup, performance or SEO work, support retainer, or no rebuild."
+          title="Talk to Emre about your Shopify storefront."
+          description="Share your store URL, the issue you want to solve, and what you need to decide or ship next."
+          body="Use a 15-minute call to work out where to start. If you prefer to write, send your project details for a scope review."
         />
 
       <section className="grid gap-6 lg:grid-cols-[0.95fr_1.05fr] lg:items-start">
@@ -108,7 +110,7 @@ export default function ContactPage() {
           </div>
         </div>
 
-        <LeadCaptureForm sourceKind="contact_page" />
+        <LeadCaptureForm sourceKind="contact_page" acceptsCallRequests />
       </section>
 
       <HydrogenBuildPackages

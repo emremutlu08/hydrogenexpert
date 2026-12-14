@@ -1,3 +1,4 @@
+import { DiscoveryCTA } from "@/components/DiscoveryCTA";
 import Link from "next/link";
 
 import { CTASection } from "@/components/CTASection";
@@ -33,9 +34,9 @@ const schemaIds = getSchemaIds();
 const hiringService = requireServicePackageByPagePath("/shopify-hydrogen-experts");
 
 export const metadata = buildMetadata({
-  title: "Shopify Hydrogen Development | Builds from $2K | HydrogenExpert",
+  title: "Shopify Hydrogen Development with Emre Mutlu | HydrogenExpert",
   description:
-    "Work directly with Emre Mutlu on custom Shopify Hydrogen builds, migrations, and storefront improvements. Fixed-scope packages start at $2K.",
+    "Work directly with Emre Mutlu on Shopify Hydrogen builds, migrations, and storefront fixes. Start with a 15-minute call to discuss what your store needs.",
   path: "/",
   ogImage: absoluteUrl("/og-home.svg"),
 });
@@ -237,26 +238,26 @@ export default function HomePage() {
           <div className="mx-auto max-w-5xl space-y-7 text-center">
             <div className="space-y-3">
               <h1 className="hero-statement">
-                Shopify Hydrogen development when your theme holds you back
+                Shopify Hydrogen development for complex shopping journeys
               </h1>
               <p className="hero-response">
-                Work directly with Emre to build, improve, or migrate your storefront.
+                Work directly with Emre Mutlu, a Shopify Hydrogen developer.
               </p>
             </div>
             <p className="mx-auto max-w-3xl page-intro">
-              Get help with custom shopping experiences, difficult integrations, and
-              storefront changes your theme cannot support cleanly. Fixed-scope builds
-              start at $2K, with $2K-$5K packages for clearly bounded requirements.
-              Complex migrations need a separate scope.
+              Bring one product page or cart problem. I’ll help you decide whether to
+              fix Liquid, improve Hydrogen or scope a custom build. Fixed-scope
+              packages range from $2K-$5K.
             </p>
             <FreshnessNote date={LAST_UPDATED} />
             <div className="flex flex-wrap items-center justify-center gap-3">
+              <DiscoveryCTA placement="hero" />
               <TrackedCTALink
                 href="/contact#fit-review-form"
                 eventName="scope_review_cta_click"
                 sourceKind="homepage_hero"
                 ctaLabel="Request Scope Review"
-                className="rounded-full bg-[#171717] px-6 py-3 text-sm font-semibold text-white transition hover:bg-[#10b981]"
+                className="inline-flex min-h-11 items-center rounded-full border border-black/10 bg-white px-6 py-3 text-sm font-semibold text-[#171717] transition hover:border-[#10b981] hover:text-[#065f46]"
               >
                 Request Scope Review
               </TrackedCTALink>
@@ -315,7 +316,7 @@ export default function HomePage() {
           <SectionHeader
             eyebrow="Process"
             title="How working together usually goes"
-            description="The point is not to push Hydrogen. It is to figure out whether your current stack is still enough, and if it is not, how to move without turning the project into a mess."
+            description="I start with the customer journey you need to improve and the parts of your current store you need to keep working."
             className="max-w-5xl"
           />
           <ProcessStepGrid items={processSteps} />
@@ -325,7 +326,7 @@ export default function HomePage() {
           <SectionHeader
             eyebrow="About Emre"
             title="How I work with founders and ecommerce teams"
-            description="The point is not to sell a headless rebuild by default. It is to help founders and ecommerce leads make the right commercial call, then ship the work with senior ownership."
+            description="You speak to the developer who reviews your store, defines the work, and stays with it through launch."
           />
           <FounderCard size="lg" showBio>
             <p>I work directly with founders and ecommerce teams, from the first scope decision to implementation. If a Liquid improvement solves the problem, I will recommend it.</p>
@@ -339,6 +340,8 @@ export default function HomePage() {
         />
 
         <CTASection
+          discovery
+          headline="Which part of your storefront needs work first?"
           subtext="Send the store URL, design status, product count, and the feature pressure behind the request. I will tell you whether the next move is a fixed-scope Hydrogen build, cleanup, support, or no rebuild."
           sourceKind="homepage_cta"
         />

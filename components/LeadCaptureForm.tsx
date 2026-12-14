@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { usePathname, useRouter } from "next/navigation";
 
 import {
@@ -8,6 +8,8 @@ import {
   trackLeadStart,
   trackLeadSubmit,
 } from "@/lib/analytics";
+import { OWNER } from "@/lib/site";
+import { DISCOVERY_REQUEST_HASH } from "@/lib/discovery";
 import type { LeadCaptureApiResponse } from "@/features/lead-capture/server";
 import {
   BUDGET_RANGE_OPTIONS,
@@ -26,21 +28,28 @@ import {
 import { TurnstileField } from "@/components/TurnstileField";
 import { useLeadFormViewTracking } from "@/components/useLeadFormViewTracking";
 
+// Keep native submissions unavailable until the JSON POST handler is attached.
+const subscribeToHydration = () => () => {};
+
 interface LeadCaptureFormProps {
   sourceKind: string;
   compact?: boolean;
+  acceptsCallRequests?: boolean;
 }
 
 export function LeadCaptureForm({
   sourceKind,
   compact = false,
+  acceptsCallRequests = false,
 }: LeadCaptureFormProps) {
+  const hydrated = useSyncExternalStore(subscribeToHydration, () => true, () => false);
   const router = useRouter();
   const pathname = usePathname();
   const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error">("idle");
   const [message, setMessage] = useState<string | null>(null);
   const [fallback, setFallback] = useState<LeadCaptureApiResponse["fallback"] | null>(null);
   const hasTrackedStart = useRef(false);
+  const messageFieldRef = useRef<HTMLTextAreaElement>(null);
   const optionalDetailsRef = useRef<HTMLDetailsElement>(null);
   const errorMessageRef = useRef<HTMLParagraphElement>(null);
   const formSectionRef = useRef<HTMLElement>(null);
@@ -59,6 +68,21 @@ export function LeadCaptureForm({
   useEffect(() => {
     if (status === "error") errorMessageRef.current?.focus();
   }, [status, message]);
+
+  useEffect(() => {
+    if (!acceptsCallRequests) return;
+
+    function prefillCallRequest() {
+      const field = messageFieldRef.current;
+      if (window.location.hash === DISCOVERY_REQUEST_HASH && field && !field.value) {
+        field.value = "I’d like to request a 15-minute call.";
+      }
+    }
+
+    prefillCallRequest();
+    window.addEventListener("hashchange", prefillCallRequest);
+    return () => window.removeEventListener("hashchange", prefillCallRequest);
+  }, [acceptsCallRequests]);
 
   const formClassName = useMemo(
     () =>
@@ -167,7 +191,16 @@ export function LeadCaptureForm({
 
   return (
     <section ref={formSectionRef} data-nosnippet aria-label="Project inquiry form">
+      {!hydrated && (
+        <p className="mb-4 text-sm leading-6">
+          If the form does not load,{" "}
+          <a className="underline" href={OWNER.linkedIn}>message Emre on LinkedIn</a>
+          {" "}to request a 15-minute call.
+        </p>
+      )}
       <form
+        method="post"
+        inert={!hydrated}
         id="fit-review-form"
         onFocusCapture={markFormStarted}
         onChange={handleFieldChange}
@@ -181,13 +214,18 @@ export function LeadCaptureForm({
         }}
         className="lead-form-card lead-form-layout scroll-mt-32"
       >
-      <div className="lead-form-stack">
+      <div
+        id={acceptsCallRequests ? DISCOVERY_REQUEST_HASH.slice(1) : undefined}
+        className="lead-form-stack scroll-mt-32"
+      >
         <p className="dna-kicker text-[#8df1cb]">Project inquiry</p>
         <h3 className="text-xl font-semibold leading-8 text-white md:text-[1.65rem]">
           Request a Hydrogen Scope Review
         </h3>
         <p className="text-sm leading-7 text-neutral-300">
-          Tell me about your store and the main problem. Add project details if you have them.
+          {acceptsCallRequests
+            ? "Tell me about your store. To request a call, mention it in the message and share a couple of times that work for you."
+            : "Tell me about your store and the main problem. Add project details if you have them."}
         </p>
         <p className="lead-form-note">
           The first review helps identify whether Liquid, Hydrogen, or a smaller fix fits your store.
@@ -226,6 +264,7 @@ export function LeadCaptureForm({
       <label className="lead-form-field">
         <span>Anything else? (optional)</span>
         <textarea
+          ref={messageFieldRef}
           name="message"
           rows={3}
           placeholder="A short note about what you want to change..."
@@ -368,7 +407,7 @@ export function LeadCaptureForm({
       <div className="lead-form-actions">
         <button
           type="submit"
-          disabled={status === "submitting"}
+          disabled={!hydrated || status === "submitting"}
           className="inline-flex min-h-11 items-center rounded-full bg-[#10b981] px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-white hover:text-[#171717] disabled:cursor-not-allowed disabled:opacity-70"
         >
           {status === "submitting" ? "Sending..." : "Request Scope Review"}

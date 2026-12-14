@@ -8,6 +8,7 @@ interface PageIntroSectionProps {
   title: ReactNode;
   description: ReactNode;
   body: ReactNode;
+  action?: ReactNode;
   className?: string;
   titleClassName?: string;
   headingAs?: "h1" | "h2";
@@ -19,6 +20,7 @@ export function PageIntroSection({
   title,
   description,
   body,
+  action,
   className,
   titleClassName = "page-title mt-3 max-w-4xl",
   headingAs = "h1",
@@ -37,6 +39,7 @@ export function PageIntroSection({
         headingAs={headingAs}
       />
       <p className="mx-auto max-w-3xl text-center text-base leading-8 text-neutral-600">{body}</p>
+      {action ? <div className="flex flex-wrap items-center justify-center gap-3">{action}</div> : null}
     </section>
   );
 }
