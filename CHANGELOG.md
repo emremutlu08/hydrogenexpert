@@ -15,6 +15,14 @@ This changelog tracks meaningful site changes by pull request so future debuggin
 
 ## Unreleased
 
+### 2026-12-15 | Verify a queued HydrogenExpert release
+
+- PR [#208](https://github.com/emremutlu08/hydrogenexpert/pull/208) on `developer/verify-coolify-release`.
+- The VPS job for [#207](https://github.com/emremutlu08/hydrogenexpert/pull/207) exited after a single container check. The app became available, but the job never ran its public URL checks.
+- The workflow in `.github/workflows/deploy-vps.yml` calls `scripts/verify-coolify-release.sh`. The script waits for a running instance of the built image, checks a marker unique to the release attempt and requests the homepage inside the container. The same release digest must reach the public hostname. Temporary gateway errors are retried within the readiness window. The shared deployment command runs once.
+- Deployment runs on a push to main. The job requires HTTP 200 from [the homepage](https://hydrogenexpert.co/), [the hiring page](https://hydrogenexpert.co/hire-me) and [the sitemap](https://hydrogenexpert.co/sitemap.xml). The [deployment runs](https://github.com/emremutlu08/hydrogenexpert/actions/workflows/deploy-vps.yml) record the production result.
+- Bash syntax, ShellCheck and workflow lint with the VPS runner label passed. The build adds a plain-text digest to the public directory. Storefront content stays unchanged.
+
 - Date: 2026-11-11
 - PR: [#199 Add Hydrogen 2026-10 migration guide article](https://github.com/emremutlu08/hydrogenexpert/pull/199)
 - Branch: `content/hydrogen-2026-10-migration-guide`
