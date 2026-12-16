@@ -1,3 +1,4 @@
+import { DiscoveryCTA } from "@/components/DiscoveryCTA";
 import Link from "next/link";
 
 import { Breadcrumbs } from "@/components/Breadcrumbs";
@@ -59,10 +60,11 @@ export default function UpworkShopifyHydrogenPage() {
       <div className="page-shell">
         <Breadcrumbs items={breadcrumbs} />
         <PageIntroSection
+          action={<DiscoveryCTA placement="hero" />}
           eyebrow="Upwork client page"
           title="Fixed-scope Shopify Hydrogen builds for Upwork clients"
           description="I build lean Shopify Hydrogen storefronts from $2K-$5K when the requirements are clear."
-          body="The scope is based on page templates, product flow, cart behavior, integrations, migration risk, SEO needs, analytics, and launch QA - not traffic or pageviews."
+          body="Bring the page templates, product flow, or app integration your storefront needs most. I use that brief to identify the first milestone we can scope, including any migration or launch checks."
         />
 
       <section className="hero-card space-y-6">
@@ -89,7 +91,7 @@ export default function UpworkShopifyHydrogenPage() {
             ctaLabel="Request Scope Review"
             className="inline-flex min-h-11 items-center rounded-full border border-white/16 px-6 py-3 text-sm font-semibold text-white transition hover:border-[#8df1cb] hover:text-[#8df1cb]"
           >
-            Prefer direct email? Request Scope Review
+            Send a written brief
           </TrackedCTALink>
         </div>
       </section>

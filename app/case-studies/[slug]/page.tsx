@@ -208,6 +208,15 @@ export default async function CaseStudyDetailPage({
               <p className="mt-3 text-sm leading-7 text-neutral-500">
                 {study.role} across {study.techStack.join(", ")}.
               </p>
+              {study.id === "rebel-bunny" ? (
+                <p className="mt-3 text-base leading-8 text-neutral-700">
+                  If your store also needs buying guides and partner inquiries,{" "}
+                  <Link href="/shopify-hydrogen-for-dtc-education-brands" className="font-semibold underline underline-offset-4 hover:text-[#065f46]">
+                    compare Liquid and Hydrogen for DTC education brands
+                  </Link>
+                  .
+                </p>
+              ) : null}
               <Link
                 href={isHydrogenCaseStudy(study.id) ? "/shopify-hydrogen-packages" : "/when-not-to-use-hydrogen"}
                 className="mt-5 inline-flex min-h-11 items-center rounded-full bg-[#171717] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#10b981]"
@@ -238,6 +247,7 @@ export default async function CaseStudyDetailPage({
         </article>
 
         <CTASection
+          discovery
           headline="Working on a similar storefront?"
           subtext="Share your current store and the problem you need to solve. I can help you decide whether the next move is Liquid, Hydrogen, or no rebuild."
           sourceKind={`case_study:${study.slug}`}

@@ -1,3 +1,4 @@
+import { DiscoveryCTA } from "@/components/DiscoveryCTA";
 import { DEFAULT_CTA_HEADLINE } from "@/lib/site";
 import { LeadCaptureForm } from "@/components/LeadCaptureForm";
 import { TrackedCTAButton } from "@/components/TrackedCTAButton";
@@ -8,6 +9,7 @@ interface CTASectionProps {
   subtext: string;
   sourceKind?: string;
   primaryLabel?: string;
+  discovery?: boolean;
 }
 
 export function CTASection({
@@ -15,6 +17,7 @@ export function CTASection({
   subtext,
   sourceKind = "shared_cta",
   primaryLabel = "Request Scope Review",
+  discovery = false,
 }: CTASectionProps) {
   return (
     <section className="hero-card">
@@ -29,12 +32,17 @@ export function CTASection({
           </p>
           <p className="max-w-2xl text-sm leading-7 text-neutral-300">The free first review recommends a scope. If the risks need a detailed paid review, I will explain that before you commit.</p>
           <div className="flex flex-wrap items-center gap-4 pt-3">
+            {discovery ? <DiscoveryCTA placement="closing" tone="dark" /> : null}
             <TrackedCTALink
               href="#fit-review-form"
               eventName="cta_click_fit_audit"
               sourceKind={sourceKind}
               ctaLabel={primaryLabel}
-              className="inline-flex min-h-11 items-center rounded-full bg-[#10b981] px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-white hover:text-[#171717]"
+              className={`inline-flex min-h-11 items-center rounded-full px-6 py-3 text-sm font-semibold transition-colors ${
+                discovery
+                  ? "border border-white/16 text-white hover:border-[#8df1cb] hover:text-[#8df1cb]"
+                  : "bg-[#10b981] text-white hover:bg-white hover:text-[#171717]"
+              }`}
             >
               {primaryLabel}
             </TrackedCTALink>

@@ -1,3 +1,4 @@
+import { DiscoveryCTA } from "@/components/DiscoveryCTA";
 import Link from "next/link";
 
 import { Breadcrumbs } from "@/components/Breadcrumbs";
@@ -80,6 +81,7 @@ export default function ShopifyHydrogenPackagesPage() {
       <div className="page-shell">
         <Breadcrumbs items={breadcrumbs} />
         <PageIntroSection
+          action={<DiscoveryCTA placement="hero" />}
           eyebrow="Fixed-scope Hydrogen packages"
           title="Shopify Hydrogen packages from $2K-$5K"
           description="Launch a lean custom Hydrogen storefront for a growth-stage Shopify brand without hiring a full agency."
@@ -200,6 +202,7 @@ export default function ShopifyHydrogenPackagesPage() {
         <PricingFaqSection />
 
         <CTASection
+          discovery
           headline="Request a fixed-scope Hydrogen review."
           subtext="Send the store URL, product count, design status, needed pages, and must-have features. I will tell you whether the project fits Starter, Standard, Growth, Custom, Liquid cleanup, or no rebuild."
           sourceKind="packages_cta"

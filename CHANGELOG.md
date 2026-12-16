@@ -20,19 +20,27 @@ This changelog tracks meaningful site changes by pull request so future debuggin
 - Branch: `codex/dependency-safe-refresh-20261130`
 - Deployment: Not deployed. Vercel remains failed for the PR, so merge and production deployment are blocked.
 - Summary:
-  - Updated Next.js, `@next/third-parties`, and `eslint-config-next` from `16.4.3` to `16.4.6`.
-  - Updated `@supabase/supabase-js` from `2.118.0` to `2.120.0`, `sanitize-html` from `2.18.1` to `2.18.2`, `@vercel/speed-insights` from `2.0.0` to `2.1.1`, Tailwind and `@tailwindcss/postcss` from `4.3.3` to `4.3.5`, `@types/node` from `24.19.2` to `24.19.4`, `@types/react` from `19.3.0` to `19.3.3`, and Playwright plus `playwright-core` from `1.64.1` to `1.65.1`.
-  - Updated Next.js, `@next/third-parties`, and `eslint-config-next` from `16.4.6` to stable `16.5.0`; the release is compatible with React `19.3.1` and the existing Node range.
-  - Follow-up on 2026-12-12: updated Playwright and `playwright-core` from `1.65.1` to stable `1.66.0`; no application code or unrelated dependency group changed.
+  - Updated Next.js, `@next/third-parties`, and `eslint-config-next` from `16.4.3` to stable `16.5.2`.
+  - Updated `@supabase/supabase-js` from `2.118.0` to `2.120.1`, `sanitize-html` from `2.18.1` to `2.18.2`, `@vercel/speed-insights` from `2.0.0` to `2.1.1`, Tailwind and `@tailwindcss/postcss` from `4.3.3` to `4.3.5`, `@types/node` from `24.19.2` to `24.19.5`, `@types/react` from `19.3.0` to `19.3.4`, and Playwright plus `playwright-core` from `1.64.1` to `1.66.0`.
+  - Follow-up on 2026-12-16: updated Next.js, `@next/third-parties`, and `eslint-config-next` from `16.5.1` to stable `16.5.2`, and `@supabase/supabase-js` from `2.120.0` to `2.120.1`.
   - Kept React `19.3.1`, the Node `>=22.12 <25` range, Node 24 types, ESLint 9, Vite `8.1.0`, and Rolldown `1.1.3` unchanged.
 - Files changed: `package.json`, `package-lock.json`, `agent-docs/HYDROGEN.md`, and `CHANGELOG.md`.
 - Verification:
   - Node `24.21.0`, npm `11.19.0`, `git diff --check`, clean `npm ci --ignore-scripts`, `npm ls --all --omit=optional`, and the four existing install-script records: passed.
-  - Follow-up validation on Node `24.22.2` and npm `11.19.1`: clean `npm ci --ignore-scripts`, peer tree, four install-script records, lint, typecheck, direct Vitest 45 files and 204 tests, content validation, Shopify claim audit, runtime audit with 0 vulnerabilities, and a 74-page production build: passed.
-  - `npm run lint`, `npm run typecheck`, Labirent `auto-test`, `npm run validate:content`, `npm run audit:shopify-claims`, and `npm run build`: passed. Tests: 204. Build: 74 pages generated.
-  - `npm audit --omit=dev`: passed with 0 runtime vulnerabilities. Full audit remains at 9 moderate, 1 high, and 1 critical dev/transitive findings, unchanged from the PR baseline; no forced audit fix was applied because it widens the established Vite/Rolldown resolver boundary.
+  - Current validation on Node `24.22.2` and npm `11.19.1`: clean `npm ci --ignore-scripts`, peer tree, four install-script records, lint, typecheck, direct Vitest 46 files and 226 tests, content validation, Shopify claim audit, runtime audit with 0 vulnerabilities, and a 74-page production build: passed.
+  - `npm run verify:internal-links` remained blocked by `fetch failed`; it was not reported as passed and did not alter the dependency files.
+  - `npm run lint`, `npm run typecheck`, `npm run validate:content`, `npm run audit:shopify-claims`, and `npm run build`: passed. Tests: 226. Build: 74 pages generated.
+  - `npm audit --omit=dev`: passed with 0 runtime vulnerabilities. Full audit reports 10 moderate, 1 high, and 1 critical dev/transitive findings; no forced audit fix was applied because it widens the established Vite/Rolldown resolver boundary.
   - Vercel deployment check: failed. Vercel Preview Comments: passed.
 - Manual follow-up: Review the Vitest/Vite, Next ESLint, and newer Anthropic SDK major upgrades separately; do not merge or deploy while the required Vercel deployment gate is failed.
+
+### 2026-12-15 | Verify a queued HydrogenExpert release
+
+- PR [#208](https://github.com/emremutlu08/hydrogenexpert/pull/208) on `developer/verify-coolify-release`.
+- The VPS job for [#207](https://github.com/emremutlu08/hydrogenexpert/pull/207) exited after a single container check. The app became available, but the job never ran its public URL checks.
+- The workflow in `.github/workflows/deploy-vps.yml` calls `scripts/verify-coolify-release.sh`. The script waits for a running instance of the built image, checks a marker unique to the release attempt and requests the homepage inside the container. The same release digest must reach the public hostname. Temporary gateway errors are retried within the readiness window. The shared deployment command runs once.
+- Deployment runs on a push to main. The job requires HTTP 200 from [the homepage](https://hydrogenexpert.co/), [the hiring page](https://hydrogenexpert.co/hire-me) and [the sitemap](https://hydrogenexpert.co/sitemap.xml). The [deployment runs](https://github.com/emremutlu08/hydrogenexpert/actions/workflows/deploy-vps.yml) record the production result.
+- Bash syntax, ShellCheck and workflow lint with the VPS runner label passed. The build adds a plain-text digest to the public directory. Storefront content stays unchanged.
 
 - Date: 2026-11-11
 - PR: [#199 Add Hydrogen 2026-10 migration guide article](https://github.com/emremutlu08/hydrogenexpert/pull/199)

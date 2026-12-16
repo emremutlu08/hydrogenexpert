@@ -1,3 +1,4 @@
+import { DiscoveryCTA } from "@/components/DiscoveryCTA";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { FaqSection } from "@/components/FaqSection";
 import { JsonLd } from "@/components/JsonLd";
@@ -79,6 +80,7 @@ export default function ShopifyAppCleanupPage() {
             {APP_CLEANUP_HERO.subhead}
           </p>
           <div className="flex flex-wrap items-center justify-center gap-4">
+            <DiscoveryCTA placement="hero" />
             <TrackedCTALink
               href={APP_CLEANUP_CTA_HREF}
               eventName="package_cta_click"

@@ -11,6 +11,7 @@ import {
   trackBlogView,
   trackChecklistCopy,
   trackCTA,
+  trackDiscoveryClick,
   trackLeadFormView,
   trackLeadSelection,
   trackLeadStart,
@@ -67,6 +68,38 @@ describe("canonical analytics events", () => {
 
     expect(gtag).not.toHaveBeenCalled();
     expect(delivered).toBe(false);
+  });
+
+  it("keeps discovery tracking consented and limited to route and CTA context", () => {
+    const gtag = setupAnalytics("denied");
+
+    trackDiscoveryClick("/services", "hero", "request");
+    expect(gtag).not.toHaveBeenCalled();
+
+    setRuntimeAnalyticsConsent("granted");
+    trackDiscoveryClick("/services", "hero", "request");
+    trackDiscoveryClick("/contact", "contact", "booking");
+
+    expect(eventCalls(gtag)).toEqual([
+      {
+        eventName: "discovery_click",
+        params: {
+          source_site: "hydrogenexpert",
+          page_path: "/services",
+          placement: "hero",
+          method: "request",
+        },
+      },
+      {
+        eventName: "discovery_click",
+        params: {
+          source_site: "hydrogenexpert",
+          page_path: "/contact",
+          placement: "contact",
+          method: "booking",
+        },
+      },
+    ]);
   });
 
   it("emits one external-contact event with non-reserved context", () => {
